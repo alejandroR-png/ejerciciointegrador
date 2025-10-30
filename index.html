@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=>, initial-scale=1.0">
+    <title>Control de Produccion</title>
+     <style>
+        body {
+            background-color: #dceeff;
+            font-family: Verdana, sans-serif;
+            padding: 25px;
+            text-align: center;
+        }
+
+        h1 {
+            text-align: center;
+            color: #067ac7;
+        }
+
+        .caja {
+            background-color: #ffffff;
+            border: 2px solid #1b89d3;
+            border-radius: 8px;
+            width: 70%;
+            margin: 25px auto;
+            padding: 20px;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #003355;
+            padding: 8px;
+        }
+
+        th {
+            background-color: #003355;
+            color: white;
+        }
+
+        .bajo {
+            color: red;
+            font-weight: bold;
+        }
+
+        .medio {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .alto {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+ <h1>Control de Producción</h1>
+
+    <script>
+        let nombre = prompt("Nombre del operario:");
+        let codigo = prompt("Tipo de producto (A, B o C):").toUpperCase();
+
+
+        let costo = 0;
+        let tipo = "";
+
+        switch(codigo){
+            case "A":
+                costo = 5000;
+                tipo = "Componente A";
+                break;
+            case "B":
+                costo = 7000;
+                tipo = "Componente B";
+                break;
+            case "C":
+                costo = 10000;
+                tipo = "Componente C";
+                break;
+            default:
+                alert("Código no válido se tomará A por defecto");
+                costo = 5000;
+                tipo = "Componente A";
+        }
+
+        let seguir = "si";
+        let dias = [];
+        let i = 1;
+
+        while(seguir.toLowerCase() === "si"){
+            let piezas = parseInt(prompt("Día " + i + " - piezas fabricadas:"));
+            if(isNaN(piezas)) piezas = 0;
+            dias.push(piezas);
+            seguir = prompt("¿Desea agregar otro día? (si/no)");
+            i++;
+        }
+
+        let total = 0;
+        for(let j=0; j<dias.length; j++){
+            total += dias[j];
+        }
+
+        let rendimiento = "";
+        let clase = "";
+
+        if(total < 50){
+            rendimiento = "Bajo rendimiento";
+            clase = "bajo";
+        } else if(total <= 100){
+            rendimiento = "Rendimiento aceptable";
+            clase = "medio";
+        } else {
+            rendimiento = "Rendimiento excelente";
+            clase = "alto";
+        }
+
+        let costoTotal = total * costo;
+
+        document.write("<div class='caja'>");
+        document.write("<h2>Resumen de Producción</h2>");
+        document.write("<table>");
+        document.write("<tr><th>Operario</th><td>"+nombre+"</td></tr>");
+        document.write("<tr><th>Producto</th><td>"+tipo+"</td></tr>");
+        document.write("<tr><th>Piezas totales</th><td>"+total+"</td></tr>");
+        document.write("<tr><th>Costo unitario</th><td>$"+costo+"</td></tr>");
+        document.write("<tr><th>Costo total</th><td>$"+costoTotal+"</td></tr>");
+        document.write("<tr><th>Rendimiento</th><td class='"+clase+"'>"+rendimiento+"</td></tr>");
+        document.write("</table>");
+
+        document.write("<h3>Producción por día</h3>");
+        document.write("<table>");
+        document.write("<tr><th>Día</th><th>Piezas</th></tr>");
+
+        for(let k=0; k<dias.length; k++){
+            document.write("<tr><td>"+(k+1)+"</td><td>"+dias[k]+"</td></tr>");
+        }
+
+        document.write("</table>");
+        document.write("</div>");
+    </script>
+</body>
+</html>
